@@ -51,32 +51,28 @@ So every project here follows the same pattern:
 ### Course series: from data to a deployed AI product
 
 Built in the SPICED Academy programme, one stage of taking AI to production per
-project. Projects 1 to 3 run on the public NYC taxi trip records, each adding a layer to the
+project. Step 0 turns a data-science notebook into tested code. Projects 1 to 3
+run on the public NYC taxi trip records, each adding a layer to the
 one before. Project 4 moves to LLMs, project 5 to evaluating them, and the capstone
 above brings the stages together in one product.
 
 | # | Project | What it is | What came out of it |
 | --- | --- | --- | --- |
+| 0 | [**Notebook to production code:** refactoring a house-price model](https://github.com/sean-mas/ml-notebook-refactoring) | A messy house-price notebook turned into a tested scikit-learn pipeline and a FastAPI service in Docker, with CI | Fixing 23 problems, including zip codes treated as numbers and a split that let the same house into both training and test, lifted test R² from 0.844 to 0.875 |
 | 1 | [**Data pipeline:** did congestion pricing change NYC taxi revenue?](https://github.com/sean-mas/nyc-taxi-congestion-pricing-pipeline) | ELT pipeline with Postgres, dbt and Prefect, with checks that stop a run before a wrong number is published. Extended from 3 to 18 months to answer a real question | Congestion pricing left no visible mark on Green Taxi trips or revenue; the January drop was smaller than the winter dip a year earlier. A classmate's independent pipeline matched the numbers to the cent |
 | 2 | [**Prediction service:** taxi trip time, from 3.5M raw trips to a deployed API](https://github.com/sean-mas/end-to-end-ml-microservice) | 24 runs compared in MLflow, the winner promoted in the model registry and served by a tested FastAPI service in Docker | Caught a leak in the course's reference model (a feature known only after the trip), retired that version with the reason, and served an honest model that beats guessing the average by 52% |
 | 3 | [**Self-monitoring model:** drift checks, real error and retraining pull requests](https://github.com/sean-mas/cicd-monitoring-mlops) | A trip-time model inside a full MLOps loop: DVC-versioned data, retraining with a quality gate in GitHub Actions, MLflow registry, Evidently, Prometheus and Grafana | Drift checks and the real-error check catch different problems: one month passed every drift check while the model's error was 23% higher. Running unattended, a monthly job found two months that had fallen behind and opened a retraining pull request for each, for a person to approve |
 | 4 | [**Support assistant:** RAG that cites its source or refuses](https://github.com/sean-mas/rag-support-assistant) | Answers only from approved policy documents, cites every sentence, refuses when the policy does not cover the question and ignores instructions hidden in documents. Python, Qdrant, open-source embedding models, Groq | 17 variants, each changing one thing, scored for quality and tokens on a 32-question stress set fixed before the first run. Better search barely moved the score; letting an LLM decide whether the policy applies lifted it from 0.65 to 0.89 for about 480 tokens per question |
 | 5 | **AI evals** | In progress this week | Link and results follow |
 
-### Research: can an LLM judge be trusted?
+### Research
 
 | Project | What it is | What came out of it |
 | --- | --- | --- |
 | [**LLM judge reliability:** how much agreement with experts is real?](https://github.com/sean-mas/llm-judge-reliability) | Three LLM judges (paid frontier API, hosted open weights, a model on my laptop) measured against human expert labels on FaithBench. 7,012 judgments, fourteen predictions committed to git before the test split was opened, CI that re-derives every published number | Correcting for chance removes about 34 points of the agreement the field reports. No tier was distinguishable from another, so the 22 USD the paid arm cost bought nothing I could measure. Across a 40.6-point band of release thresholds, every judge ships what the human labels would block |
+| [**Explainability benchmark:** SHAP vs Captum on a sentiment model](https://github.com/sean-mas/shap-vs-captum-benchmark) | Where I started with explainable AI: two explainability frameworks compared on a fine-tuned BERTweet sentiment model, across faithfulness, robustness, token agreement and compute cost | Three of the four hypotheses I set thresholds for before measuring were rejected. SHAP is far more faithful and more stable; Captum is 1.37x faster, not the 2x I predicted |
 
-### Earlier analysis work
-
-[shap-vs-captum-benchmark](https://github.com/sean-mas/shap-vs-captum-benchmark) ·
-[churn-aware-repricing](https://github.com/sean-mas/churn-aware-repricing) ·
-[cost-sensitive-credit-risk](https://github.com/sean-mas/cost-sensitive-credit-risk) ·
-[undervalued-homes-king-county](https://github.com/sean-mas/undervalued-homes-king-county)
-
-## Building next: master thesis on agent controls
+#### Upcoming: master thesis on agent controls
 
 **Which controls actually notice when an AI agent fails quietly?** An agent that
 tells a customer a booking was changed when it was not raises no error. Teams
@@ -103,21 +99,8 @@ benchmark where an agent serves a simulated customer under a written policy:
 
 The harness will be released as open source after submission in early 2027.
 
-## Background
+### Earlier analysis work
 
-- **Product craft:** requirements engineering (CPRE), product ownership (CSPO),
-  stakeholder alignment, discovery, product analytics
-- **Shipped:** evaluation workflows for LLM features in a regulated
-  wealth-management product (Oliver Wyman), product ownership of an enterprise
-  cloud landing zone adopted by 100+ IT services and a RAG assistant concept (Axel
-  Springer), product analytics for data-driven prioritisation (Rhenus)
-- **Stack:** Python, FastAPI, PostgreSQL and pgvector, Qdrant, Docker, GitHub
-  Actions, MLflow, DVC, dbt, Prefect, Prometheus and Grafana, LLM APIs (Groq,
-  OpenAI-compatible, local models), Claude Code for AI-assisted development
-- **Studying:** M.Sc. Data Science and Management (DBU Berlin), AI Engineering at
-  SPICED Academy
-- **Languages:** German and English native, Spanish fluent
-
-## Elsewhere
-
-[LinkedIn](https://www.linkedin.com/in/sean-kress)
+[churn-aware-repricing](https://github.com/sean-mas/churn-aware-repricing) ·
+[cost-sensitive-credit-risk](https://github.com/sean-mas/cost-sensitive-credit-risk) ·
+[undervalued-homes-king-county](https://github.com/sean-mas/undervalued-homes-king-county)
