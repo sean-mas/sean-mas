@@ -1,106 +1,123 @@
 # Sean Kress
 
-AI product manager who builds. Berlin.
+AI product manager in Berlin. I work out which AI problems are worth solving, define how
+we will know the product works, and decide when it is ready to ship. Then I build and test
+it myself, and publish the code and the numbers, including what failed.
 
-Four and a half years as a digital freelancer and 5+ years in product roles.
-Each layer paid into the next. Freelancing taught me to work out what a client
-actually needed before anyone wrote it down. Product work turned that into
-discipline: requirements precise enough to test (CPRE-certified), which turns out
-to be exactly what building reliable AI systems demands.
+Most projects here follow the same loop: start from a real problem, set the bar for
+success before building, build the smallest version that can answer the question, measure
+it against a baseline, then decide: **keep, revise or stop.**
 
-The thing I am best at is **building alignment**. In regulated, data-heavy
-environments, engineering, compliance, legal and the business each arrive with a
-different definition of done, and getting all of them behind one direction is what
-decides whether a product ships at all.
+**Lately I've been working on**
 
-What was missing was building the systems myself. Since July 2026 I have been
-building that skill: a full-time AI engineering programme (SPICED Academy) alongside
-a part-time M.Sc. in Data Science and Management (DBU Berlin), both finishing in
-spring 2027. Most of what is below was built in that time, with Claude Code as my pair
-programmer.
+- Which controls notice when an AI agent fails quietly (my master thesis, on τ²-bench)
+- When an automated judge can be trusted to approve an AI release
+- How far a laptop-sized model goes with retrieval and fine-tuning
+- Evaluating a RAG assistant while its documents, users, model and grader drift (in progress)
 
-## What I work on
+## A bit about me
 
-**Making AI systems trustworthy enough to ship.** A demo that works is not a
-system that works. The gap between the two is where AI products fail: quietly,
-months in, when a model drifts, an edge case compounds, or an agent reports a
-change it never made. I defined evaluation workflows for LLM features in a
-regulated wealth-management product, where "it looks good" is not an answer anyone
-can sign off on.
+- **5+ years in product roles** in regulated, data-heavy environments, plus 4.5 years
+  taking digital products to market as a freelancer.
+- **Associate Team Lead (AI Product Manager), Oliver Wyman, 2026.** Ran the first
+  competitor analysis for a wealth-management product whose sales had stalled, proposed
+  the category it should own, and brought its AI features into production. Set up the
+  team's first repeatable AI quality check; AI summaries held a faithfulness target above
+  90% after go-live.
+- **Product Owner Cloud & Data, Axel Springer, 2023 to 2025.** Proposed exiting a private
+  cloud, which upper management approved and carried out. Led the Azure landing zone in
+  4 months with 8 engineers; 100+ IT services moved onto it.
+- **Product Owner, Rhenus Logistics, 2022 to 2023.** Started discovery where none existed:
+  regular user conversations, click prototypes, automated prototype tests and product
+  analytics.
+- Finishing a full-time AI engineering programme (SPICED Academy) and an M.Sc. in Data
+  Science and Management (DBU Berlin) in spring 2027. Claude Code is my pair programmer.
 
-So every project here follows the same pattern:
+## Projects, with the product decision behind each
 
-1. **Intent first.** What must it do, what must it never do, how will we know.
-2. **A baseline before any model.** The simplest thing that could work, so a model
-   has to earn its place.
-3. **Evals as the test.** Test sets fixed before the first run, one change per
-   experiment, results that CI re-derives.
-4. **Safety decided in code.** Models judge and write; rules that must hold are
-   checks, not prompts.
-5. **Honest numbers.** Including the ones that did not work, and how far the
-   measuring instrument itself can be trusted.
+### [Beyond Arrival: AI companion for relocated families](https://github.com/sean-mas/beyond-arrival-capstone) · capstone, live demo
 
-## Projects
+A white-label companion that keeps supporting relocated families after the relocation
+provider's contract ends. RAG over 20 situation cards in Postgres/pgvector, a six-step
+answer pipeline (personal data removed in code, crisis check, advice limits, retrieval,
+answer, claim check), FastAPI, eval gate in CI, built along the six phases of the Agent
+Development Lifecycle.
 
-### Capstone: an AI product, end to end
+| | |
+|---|---|
+| **Problem** | Families who relocate lose support exactly when everyday problems start. The eval set is 99 real forum questions, word for word, plus 40 adversarial cases |
+| **Success bar, set before outreach** | 1 commitment in time or money from 22 relocation providers |
+| **What happened** | 8 providers and 3 industry bodies contacted; the one reply showed company budgets go to visas and housing, not aftercare. Bar missed, so I **stopped the provider business model** and documented why |
+| **What I shipped anyway** | The right card is in the top 6 chunks for 0.947 of cases; handover to a person: recall 0.42 to 0.92 on 24 held-out posts |
+| **Would I ship it?** | The retrieval, yes. The quality scores, no: the LLM judge agrees with my labels only at κ 0.13 to 0.16, so they show direction, not truth |
 
-| Project | What it is | What came out of it |
+### [LLM judge reliability: how much agreement with experts is real?](https://github.com/sean-mas/llm-judge-reliability) · research
+
+Three LLM judges (paid API, hosted open weights, a model on my laptop) against human expert
+labels on FaithBench. 7,012 judgments, fourteen predictions committed before the test
+split was opened, CI that re-derives every number.
+
+| | |
+|---|---|
+| **Finding** | Correcting for chance removes about 34 points of the agreement the field reports. Across a 40.6-point band of release thresholds, every judge ships what the experts would block. The paid tier bought nothing measurable |
+| **The product question** | When may an automated judge approve a release that a human expert might reject? |
+| **My answer** | Only when (1) its chance-corrected agreement with experts on that exact task is measured and reaches κ 0.6, (2) a wrong approval is cheap or reversible, and (3) people spot-check what it approves. All three judges here sit near κ 0.13, so none would pass (1) |
+
+### [RAG vs LoRA fine-tuning on a laptop-sized model](https://github.com/sean-mas/rag-vs-lora-fine-tuning) · course project
+
+A support assistant on SmolLM2-135M, built as plain RAG and as RAG plus a LoRA adapter
+trained locally, with 5 seeds and CI evals.
+
+| | |
+|---|---|
+| **Decision rule, fixed before any model ran** | Keep the adapter only if it beats the best prompt-only system by 0.10 or more |
+| **Result** | It beats plain RAG by +0.125, but one worked example in the prompt gets within 0.025 of it |
+| **Decision** | **Reject.** One example in the prompt does almost the same job, with no training pipeline to maintain |
+
+### [Churn-aware repricing in wealth management](https://github.com/sean-mas/churn-aware-repricing) · simulation
+
+An agent-based model of a fee-repricing campaign, built from a question I met in my
+wealth-management work: if a client book has drifted below its fee schedule, how fast
+should you fix it?
+
+| | |
+|---|---|
+| **Trade-off** | Higher fees earn more per client but drive some clients away, and the losses show up months later in a different report |
+| **Result** | Phasing the increase captures 77% of the revenue upside for half the client losses (50 Monte Carlo runs per policy) |
+
+## Course series: from data to a deployed AI product
+
+Built in the SPICED Academy programme, one stage of taking AI to production per project.
+
+| # | Project | What came out of it |
 | --- | --- | --- |
-| [**Beyond Arrival: AI companion for relocated families**](https://github.com/sean-mas/beyond-arrival-capstone) | A white-label AI companion that keeps supporting relocated families after the relocation provider's contract ends. Live demo on Render. RAG over 20 situation cards in Postgres/pgvector, a six-step answer pipeline (personal data removed in code, crisis check, advice limits, retrieval, answer, claim check), FastAPI backend, built along the six phases of the Agent Development Lifecycle with an eval gate in CI | 115 test cases with a frozen held-out set labelled blind. The right card is in the top 6 chunks for 0.947 of cases. Four answer models compared against a no-model baseline; the shipped one leads on relevance (0.81) and useful next steps (0.79). The LLM judge behind those scores agrees with my human labels only at κ 0.13 to 0.16, so I report them as direction, not truth. Handover to a person: recall 0.42 to 0.92 on 24 held-out posts |
+| 0 | [Notebook to production code](https://github.com/sean-mas/notebook-to-production-code) | 23 fixes, including zip codes treated as numbers and a leaky split, lifted test R² from 0.844 to 0.875; tested pipeline and FastAPI service in Docker |
+| 1 | [Data pipeline: did congestion pricing change NYC taxi revenue?](https://github.com/sean-mas/data-pipeline-congestion-pricing) | Postgres, dbt, Prefect, with checks that stop a wrong number. No visible effect on Green Taxi revenue; a classmate's pipeline matched to the cent |
+| 2 | [Prediction service: taxi trip time](https://github.com/sean-mas/prediction-service-taxi-trip-time) | 24 MLflow runs; caught a leak in the course's reference model; the served model beats guessing the average by 52% |
+| 3 | [Self-monitoring model](https://github.com/sean-mas/self-monitoring-model) | DVC, GitHub Actions, MLflow, Evidently, Prometheus, Grafana. One month passed every drift check with 23% higher error; a monthly job opened retraining pull requests for a person to approve |
+| 4 | [Support assistant: RAG that cites or refuses](https://github.com/sean-mas/support-assistant-rag) | 17 one-change variants on a fixed stress set. Letting an LLM decide whether the policy applies lifted the score from 0.65 to 0.89 for about 480 tokens per question |
+| 5 | [RAG vs LoRA fine-tuning](https://github.com/sean-mas/rag-vs-lora-fine-tuning) | See above: rejected by a rule fixed in advance |
+| 6 | AI evals in production | In progress; link follows |
 
-### Course series: from data to a deployed AI product
+## Research
 
-Built in the SPICED Academy programme, one stage of taking AI to production per
-project. Step 0 turns a data-science notebook into tested code. Projects 1 to 3
-run on the public NYC taxi trip records, each adding a layer to the
-one before. Project 4 moves to LLMs, project 5 to evaluating them, and the capstone
-above brings the stages together in one product.
+- [**Explainability benchmark: SHAP vs Captum**](https://github.com/sean-mas/explainability-benchmark-shap-vs-captum).
+  Where I started with explainable AI. Three of four hypotheses I set thresholds for were
+  rejected; SHAP is far more faithful and stable, Captum 1.37x faster.
+- **Upcoming: master thesis on agent controls.** An agent that tells a customer a booking
+  was changed when it was not raises no error. I am building a control test harness on
+  τ²-bench: five failure classes injected at the tool boundary, four control layers in
+  shadow mode (outcome check, code checks with read-back, an AI-judge monitor, a policy
+  gate), and per cell the detection rate, false alarms and whether the alarm came before
+  the damage. About 1,800 pre-registered runs, cost capped at 100 EUR. Open source after
+  submission in early 2027.
 
-| # | Project | What it is | What came out of it |
-| --- | --- | --- | --- |
-| 0 | [**Notebook to production code:** refactoring a house-price model](https://github.com/sean-mas/notebook-to-production-code) | A messy house-price notebook turned into a tested scikit-learn pipeline and a FastAPI service in Docker, with CI | Fixing 23 problems, including zip codes treated as numbers and a split that let the same house into both training and test, lifted test R² from 0.844 to 0.875 |
-| 1 | [**Data pipeline:** did congestion pricing change NYC taxi revenue?](https://github.com/sean-mas/data-pipeline-congestion-pricing) | ELT pipeline with Postgres, dbt and Prefect, with checks that stop a run before a wrong number is published. Extended from 3 to 18 months to answer a real question | Congestion pricing left no visible mark on Green Taxi trips or revenue; the January drop was smaller than the winter dip a year earlier. A classmate's independent pipeline matched the numbers to the cent |
-| 2 | [**Prediction service:** taxi trip time, from 3.5M raw trips to a deployed API](https://github.com/sean-mas/prediction-service-taxi-trip-time) | 24 runs compared in MLflow, the winner promoted in the model registry and served by a tested FastAPI service in Docker | Caught a leak in the course's reference model (a feature known only after the trip), retired that version with the reason, and served an honest model that beats guessing the average by 52% |
-| 3 | [**Self-monitoring model:** drift checks, real error and retraining pull requests](https://github.com/sean-mas/self-monitoring-model) | A trip-time model inside a full MLOps loop: DVC-versioned data, retraining with a quality gate in GitHub Actions, MLflow registry, Evidently, Prometheus and Grafana | Drift checks and the real-error check catch different problems: one month passed every drift check while the model's error was 23% higher. Running unattended, a monthly job found two months that had fallen behind and opened a retraining pull request for each, for a person to approve |
-| 4 | [**Support assistant:** RAG that cites its source or refuses](https://github.com/sean-mas/support-assistant-rag) | Answers only from approved policy documents, cites every sentence, refuses when the policy does not cover the question and ignores instructions hidden in documents. Python, Qdrant, open-source embedding models, Groq | 17 variants, each changing one thing, scored for quality and tokens on a 32-question stress set fixed before the first run. Better search barely moved the score; letting an LLM decide whether the policy applies lifted it from 0.65 to 0.89 for about 480 tokens per question |
-| 5 | **AI evals** | In progress this week | Link and results follow |
-
-### Research
-
-| Project | What it is | What came out of it |
-| --- | --- | --- |
-| [**LLM judge reliability:** how much agreement with experts is real?](https://github.com/sean-mas/llm-judge-reliability) | Three LLM judges (paid frontier API, hosted open weights, a model on my laptop) measured against human expert labels on FaithBench. 7,012 judgments, fourteen predictions committed to git before the test split was opened, CI that re-derives every published number | Correcting for chance removes about 34 points of the agreement the field reports. No tier was distinguishable from another, so the 22 USD the paid arm cost bought nothing I could measure. Across a 40.6-point band of release thresholds, every judge ships what the human labels would block |
-| [**Explainability benchmark:** SHAP vs Captum on a sentiment model](https://github.com/sean-mas/explainability-benchmark-shap-vs-captum) | Where I started with explainable AI: two explainability frameworks compared on a fine-tuned BERTweet sentiment model, across faithfulness, robustness, token agreement and compute cost | Three of the four hypotheses I set thresholds for before measuring were rejected. SHAP is far more faithful and more stable; Captum is 1.37x faster, not the 2x I predicted |
-
-#### Upcoming: master thesis on agent controls
-
-**Which controls actually notice when an AI agent fails quietly?** An agent that
-tells a customer a booking was changed when it was not raises no error. Teams
-surround agents with evaluations, monitors, AI judges and guardrails, but there is
-little evidence on which of them catches which failure, and whether in time.
-
-For my master thesis I am building a **control test harness** on τ²-bench, an open
-benchmark where an agent serves a simulated customer under a written policy:
-
-- **Fault injection at the tool boundary.** Five failure classes, from loud tool
-  errors to quiet ones such as a save that reports success but changes nothing, or
-  a plausible wrong price.
-- **Four control layers in shadow mode.** The benchmark's outcome check,
-  deterministic code checks (including read-back of every save), an AI-judge
-  monitor from a different model family, and a policy gate before every write.
-- **Three numbers per cell.** Detection rate, false-alarm rate, and whether the
-  alarm came before or after the damaging action. Then: which smallest combination
-  of controls is enough.
-- **Pre-registered and enforced in code.** About 1,800 runs, predictions committed
-  before measurement, and a harness that refuses to run if its code differs from
-  the frozen version. Model cost capped at 100 EUR.
-- **A dashboard as demonstrator** that shows not only what the agents do, but how
-  far each control's verdict can be trusted.
-
-The harness will be released as open source after submission in early 2027.
-
-### Earlier analysis work
-
-[churn-aware-repricing](https://github.com/sean-mas/churn-aware-repricing) ·
+**Earlier analysis work:**
 [cost-sensitive-credit-risk](https://github.com/sean-mas/cost-sensitive-credit-risk) ·
 [undervalued-homes-king-county](https://github.com/sean-mas/undervalued-homes-king-county)
+
+---
+
+If you are building an AI product and wondering when it is ready to ship, I would like to
+hear about it: [LinkedIn](https://www.linkedin.com/in/sean-kress/). Or pick a repository
+and try to break its numbers: most of them re-run end to end.
