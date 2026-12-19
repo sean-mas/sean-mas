@@ -2,7 +2,11 @@
 
 **AI Product Manager in Berlin | From discovery to production**
 
-I work with users to find problems worth solving, build AI products with engineers and test how they perform after launch. I also write code myself, from the first Python experiment to a deployed service.
+I ask three questions. **Are we building the right product? Does it work? Can we trust the tests that say it works?**
+
+I start with users and work with engineers through launch. I also write code myself, from the first Python experiment to a deployed service.
+
+**Test what others might miss.** I [compared three AI judges with human experts](https://github.com/sean-mas/llm-judge-reliability) across 7,012 judgments. On these difficult cases, all three could approve releases the experts would block. My master's thesis investigates which controls catch silent agent failures before they affect users.
 
 At Rhenus I worked with users to take a booking tool from slides to rollout. At Oliver Wyman I helped bring AI features into production and established quality checks for wealth-management summaries. My 5+ years in product roles also include enterprise cloud platforms and co-founding a startup.
 
@@ -15,7 +19,7 @@ At Rhenus I worked with users to take a booking tool from slides to rollout. At 
 | [AI judges](https://github.com/sean-mas/llm-judge-reliability) · Would I let a model approve a release? | I compared three judges with expert labels across 7,012 judgments on difficult cases. All three would approve batches that experts would block at a range of thresholds. | I would keep human review for this task. |
 | [Bank pricing simulation](https://github.com/sean-mas/churn-aware-repricing) · How fast should fees change? | In the simulation, staged increases captured 77% of the revenue upside for half the client losses. | I would test staged increases before a wider rollout. These are simulated outcomes. |
 
-I’m completing an M.Sc. in Data Science and Management at DBU Berlin and the SPICED Academy AI Engineering program. My thesis asks which controls catch quiet failures in AI agents before they affect users.
+I’m completing an M.Sc. in Data Science and Management at DBU Berlin and the SPICED Academy AI Engineering program.
 
 ## Course series: from data to a deployed AI product
 
@@ -38,4 +42,3 @@ Built in the SPICED Academy programme, one stage of taking AI to production per 
 | [**LLM judge reliability**](https://github.com/sean-mas/llm-judge-reliability) | Three LLM judges against human expert labels on FaithBench: 7,012 judgments, fourteen predictions committed before the test split was opened | Chance correction removes about 34 points of reported agreement; all three judges sit near κ 0.13. Across a 40.6-point band of release thresholds, every judge ships what the experts would block |
 | [**Explainability benchmark: SHAP vs Captum**](https://github.com/sean-mas/explainability-benchmark-shap-vs-captum) | Where I started with explainable AI: two frameworks on a fine-tuned BERTweet sentiment model | Three of four pre-set hypotheses rejected; SHAP far more faithful and stable, Captum 1.37x faster |
 | **Master thesis: which controls notice when an agent fails quietly?**<br>In progress | A control test harness on τ²-bench: five failure classes injected at the tool boundary, four control layers in shadow mode, about 1,800 planned runs | Detection rate, false alarms and timing per control and failure type. Open source after submission in early 2027 |
-
