@@ -1,31 +1,21 @@
 # Sean Kress
 
-AI products rarely fail in the model. They fail in the decisions around it: which problem
-to solve, what counts as good enough, and when to ship. Those decisions are my work as an
-AI product manager, and I build and test the systems myself so they rest on evidence.
+**AI Product Manager in Berlin | From discovery to production**
 
-I build along Google's **Agent Development Lifecycle (ADLC)**: intent first, guardrails and must-hold rules
-in code, evals in CI, quality weighed against cost before deployment, then a
-clear call to keep, revise or stop.
+I work with users to find problems worth solving, build AI products with engineers and test how they perform after launch. I also write code myself, from the first Python experiment to a deployed service.
 
-**Lately I've been working on**
+At Rhenus I worked with users to take a booking tool from slides to rollout. At Oliver Wyman I helped bring AI features into production and established quality checks for wealth-management summaries. My 5+ years in product roles also include enterprise cloud platforms and co-founding a startup.
 
-- Which controls notice when an AI agent fails quietly (my master thesis, on τ²-bench)
-- When an automated judge can be trusted to approve an AI release
-- How far a laptop-sized model goes with retrieval and fine-tuning
-- Evaluating a RAG assistant while its documents, users, model and grader drift (in progress)
+## Product decisions you can inspect
 
-**About me:** AI product manager with 5+ years in regulated, data-heavy environments
-(Oliver Wyman, Axel Springer, Rhenus), combining product discovery and stakeholder
-alignment with hands-on AI engineering. Finishing the SPICED Academy AI engineering
-programme and an M.Sc. in Data Science and Management (DBU Berlin) in spring 2027.
-
-## Projects
-
-| Project | What it is | What came out of it |
+| Question | What I learned | Decision |
 | --- | --- | --- |
-| [**Beyond Arrival: AI companion for relocated families**](https://github.com/sean-mas/beyond-arrival-capstone)<br>Capstone | White-label companion that keeps supporting families after the relocation contract ends. RAG over 20 situation cards (Postgres/pgvector), personal data removed in code, crisis check, claim check, eval gate in CI. Live demo | Right card in the top 6 for 0.947 of cases; handover recall 0.42 to 0.92. The provider business model missed its pre-set bar (1 commitment from 22), so I stopped it. The judge agrees with my labels at κ 0.13 to 0.16, so its scores show direction only |
-| [**Churn-aware repricing**](https://github.com/sean-mas/churn-aware-repricing)<br>Simulation | Agent-based model of a fee-repricing campaign in wealth management: how fast should a bank fix fees that drifted below schedule? | Phasing the increase captures 77% of the revenue upside for half the client losses (50 Monte Carlo runs per policy) |
+| [Beyond Arrival](https://github.com/sean-mas/beyond-arrival-capstone) · Who would fund support for families after relocation? | I deployed a working AI companion and built a 115-case evaluation suite. Outreach to eight providers and three industry bodies yielded one reply and no commitments. | I stopped pursuing provider funding. [Discovery retrospective](https://github.com/sean-mas/beyond-arrival-capstone/blob/master/docs/1-plan/product/discovery-retrospective.md) |
+| [Support assistant](https://github.com/sean-mas/rag-vs-lora-fine-tuning) · Was fine-tuning worth maintaining? | On 40 support questions, fine-tuning gained 0.125 over plain retrieval but only 0.025 over a prompt with one example. | I kept the simpler approach. The gain fell short of my 0.10 threshold. |
+| [AI judges](https://github.com/sean-mas/llm-judge-reliability) · Would I let a model approve a release? | I compared three judges with expert labels across 7,012 judgments on difficult cases. All three would approve batches that experts would block at a range of thresholds. | I would keep human review for this task. |
+| [Bank pricing simulation](https://github.com/sean-mas/churn-aware-repricing) · How fast should fees change? | In the simulation, staged increases captured 77% of the revenue upside for half the client losses. | I would test staged increases before a wider rollout. These are simulated outcomes. |
+
+I’m completing an M.Sc. in Data Science and Management at DBU Berlin and the SPICED Academy AI Engineering program. My thesis asks which controls catch quiet failures in AI agents before they affect users.
 
 ## Course series: from data to a deployed AI product
 
@@ -47,4 +37,5 @@ Built in the SPICED Academy programme, one stage of taking AI to production per 
 | --- | --- | --- |
 | [**LLM judge reliability**](https://github.com/sean-mas/llm-judge-reliability) | Three LLM judges against human expert labels on FaithBench: 7,012 judgments, fourteen predictions committed before the test split was opened | Chance correction removes about 34 points of reported agreement; all three judges sit near κ 0.13. Across a 40.6-point band of release thresholds, every judge ships what the experts would block |
 | [**Explainability benchmark: SHAP vs Captum**](https://github.com/sean-mas/explainability-benchmark-shap-vs-captum) | Where I started with explainable AI: two frameworks on a fine-tuned BERTweet sentiment model | Three of four pre-set hypotheses rejected; SHAP far more faithful and stable, Captum 1.37x faster |
-| **Master thesis: which controls notice when an agent fails quietly?**<br>Upcoming | A control test harness on τ²-bench: five failure classes injected at the tool boundary, four control layers in shadow mode, about 1,800 pre-registered runs | Detection rate, false alarms and timing per control and failure type. Open source after submission in early 2027 |
+| **Master thesis: which controls notice when an agent fails quietly?**<br>In progress | A control test harness on τ²-bench: five failure classes injected at the tool boundary, four control layers in shadow mode, about 1,800 planned runs | Detection rate, false alarms and timing per control and failure type. Open source after submission in early 2027 |
+
