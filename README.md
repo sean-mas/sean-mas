@@ -33,7 +33,7 @@ Built in the SPICED Academy programme, one stage of taking AI to production per 
 | 3 | [Self-monitoring model](https://github.com/sean-mas/self-monitoring-model) | One month passed every drift check with 23% higher error; a monthly job opened retraining pull requests for a person to approve |
 | 4 | [Support assistant: RAG that cites or refuses](https://github.com/sean-mas/support-assistant-rag) | 17 one-change variants on a fixed stress set. Letting an LLM decide whether the policy applies lifted the score from 0.65 to 0.89 for about 480 tokens per question |
 | 5 | [RAG vs LoRA fine-tuning on a laptop-sized model](https://github.com/sean-mas/rag-vs-lora-fine-tuning) | The adapter beat plain RAG by +0.125, but one example in the prompt got within 0.025 of it. My rule, fixed before any model ran, asked for +0.10: **rejected** |
-| 6 | AI evals in production | In progress; link follows |
+| 6 | [AI evals in production: an Azure documentation assistant](https://github.com/sean-mas/llm-evals-production) | It failed its launch check at 47% of required facts against a 70% minimum. The test was wrong: a validated scorer gave the same answers 84%. Then five simulated changes, and a prompt I rejected because the gain was uncertain |
 
 ## Research
 
